@@ -1,0 +1,275 @@
+{% extends 'base.html' %} {% block content %}
+
+<!-- HERO -->
+<section class="landing-hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 animate-up">
+        <div class="hero-badge">
+          <div class="dot"></div>
+          Trusted by 500+ Students
+        </div>
+        <h1 class="hero-title">
+          Your Complaints,<br />
+          <span class="highlight">Resolved Faster</span>
+        </h1>
+        <p class="hero-subtitle">
+          A smart platform where students raise complaints with evidence and
+          college authorities resolve them transparently and efficiently.
+        </p>
+        <div class="hero-buttons">
+          <a href="{{ url_for('auth.register') }}" class="btn btn-hero-primary">
+            <i class="fas fa-rocket me-2"></i>Get Started Free
+          </a>
+          <a href="{{ url_for('auth.login') }}" class="btn btn-hero-secondary">
+            <i class="fas fa-sign-in-alt me-2"></i>Login
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <h3>500+</h3>
+            <p>Students</p>
+          </div>
+          <div class="hero-stat">
+            <h3>98%</h3>
+            <p>Resolution Rate</p>
+          </div>
+          <div class="hero-stat">
+            <h3>24hr</h3>
+            <p>Avg Response</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 animate-up animate-delay-2">
+        <div class="hero-visual">
+          <div class="hero-card-float">
+            <div class="card-title">📋 Recent Complaints</div>
+            <div class="complaint-item">
+              <div>
+                <div class="ci-title">Lab AC not working</div>
+                <div class="ci-date">Maintenance • High Priority</div>
+              </div>
+              <span
+                style="
+                  background: #e6fff6;
+                  color: #065f46;
+                  padding: 0.3rem 0.7rem;
+                  border-radius: 6px;
+                  font-size: 0.75rem;
+                  font-weight: 600;
+                "
+              >
+                Resolved
+              </span>
+            </div>
+            <div class="complaint-item">
+              <div>
+                <div class="ci-title">Library books shortage</div>
+                <div class="ci-date">Academic • Medium Priority</div>
+              </div>
+              <span
+                style="
+                  background: #e8f6ff;
+                  color: #0369a1;
+                  padding: 0.3rem 0.7rem;
+                  border-radius: 6px;
+                  font-size: 0.75rem;
+                  font-weight: 600;
+                "
+              >
+                In Review
+              </span>
+            </div>
+            <div class="complaint-item">
+              <div>
+                <div class="ci-title">Hostel wifi issues</div>
+                <div class="ci-date">Infrastructure • High Priority</div>
+              </div>
+              <span
+                style="
+                  background: #f0eeff;
+                  color: #6c3bff;
+                  padding: 0.3rem 0.7rem;
+                  border-radius: 6px;
+                  font-size: 0.75rem;
+                  font-weight: 600;
+                "
+              >
+                Pending
+              </span>
+            </div>
+            <div
+              style="
+                margin-top: 1rem;
+                padding-top: 1rem;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              "
+            >
+              <span style="color: rgba(255, 255, 255, 0.5); font-size: 0.8rem">
+                3 complaints today
+              </span>
+              <span style="color: #06d6a0; font-size: 0.8rem; font-weight: 600">
+                ↑ 12% resolved
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-badge">✨ Features</div>
+      <h2 class="section-title">Everything You Need</h2>
+      <p class="section-sub">
+        A complete complaint management solution for modern colleges
+      </p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-3">
+        <div class="feature-card card">
+          <div class="feature-icon purple">📤</div>
+          <h5>Submit Complaints</h5>
+          <p>
+            Easily submit complaints with supporting evidence — photos, PDFs,
+            videos.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="feature-card card">
+          <div class="feature-icon pink">📊</div>
+          <h5>Track Status</h5>
+          <p>
+            Real-time status updates from Pending to Resolved. Stay informed
+            always.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="feature-card card">
+          <div class="feature-icon blue">🛡️</div>
+          <h5>Secure & Private</h5>
+          <p>
+            All data encrypted and protected. Your complaints are safe with us.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="feature-card card">
+          <div class="feature-icon green">⚡</div>
+          <h5>Fast Resolution</h5>
+          <p>
+            Admin dashboard ensures quick response and transparent
+            communication.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-badge">🔄 Process</div>
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-sub">
+        Simple 4-step process to get your complaint resolved
+      </p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-3">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h5>Register</h5>
+          <p class="text-muted" style="font-size: 0.88rem">
+            Create your student account in seconds
+          </p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h5>Submit</h5>
+          <p class="text-muted" style="font-size: 0.88rem">
+            Fill the complaint form with evidence
+          </p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h5>Review</h5>
+          <p class="text-muted" style="font-size: 0.88rem">
+            Admin reviews and takes action
+          </p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <h5>Resolved!</h5>
+          <p class="text-muted" style="font-size: 0.88rem">
+            Get notified when complaint is resolved
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container text-center position-relative">
+    <div
+      class="section-badge"
+      style="
+        background: rgba(108, 59, 255, 0.2);
+        color: #c4b5fd;
+        border: 1px solid rgba(108, 59, 255, 0.3);
+      "
+    >
+      🚀 Get Started
+    </div>
+    <h2 class="section-title mt-2" style="color: white">
+      Ready to Get Started?
+    </h2>
+    <p
+      class="section-sub mb-4"
+      style="
+        color: rgba(255, 255, 255, 0.6);
+        max-width: 500px;
+        margin: 0 auto 2rem;
+      "
+    >
+      Join hundreds of students already using our platform for faster complaint
+      resolution.
+    </p>
+    <div class="d-flex gap-3 justify-content-center">
+      <a href="{{ url_for('auth.register') }}" class="btn btn-hero-primary">
+        <i class="fas fa-user-plus me-2"></i>Register Now
+      </a>
+      <a href="{{ url_for('auth.login') }}" class="btn btn-hero-secondary">
+        <i class="fas fa-sign-in-alt me-2"></i>Login
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background: var(--dark); padding: 1.5rem 0; text-align: center">
+  <p style="color: rgba(255, 255, 255, 0.4); font-size: 0.82rem; margin: 0">
+    © 2026 ComplaintMGT — College Complaint Management System
+  </p>
+</footer>
+
+{% endblock %}

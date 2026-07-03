@@ -1,0 +1,132 @@
+{% extends 'base.html' %} {% block content %}
+<div class="dashboard-wrapper">
+  <div class="sidebar">
+    <div class="sidebar-label">Main Menu</div>
+    <a href="{{ url_for('admin.dashboard') }}" class="sidebar-link">
+      <i class="fas fa-tachometer-alt"></i> Dashboard
+    </a>
+    <a href="{{ url_for('admin.complaints') }}" class="sidebar-link active">
+      <i class="fas fa-clipboard-list"></i> All Complaints
+    </a>
+    <div class="sidebar-label">Account</div>
+    <a href="{{ url_for('auth.logout') }}" class="sidebar-link">
+      <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+  </div>
+
+  <div class="main-content">
+    <div class="page-header animate-up">
+      <div>
+        <h2><i class="fas fa-clipboard-list me-2"></i>All Complaints</h2>
+        <p>Manage and respond to all student complaints</p>
+      </div>
+    </div>
+
+    {% if complaints %}
+    <div class="table-wrapper animate-up">
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Title</th>
+            <th>Student</th>
+            <th>Category</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c in complaints %}
+          <tr>
+            <td>
+              <span
+                class="badge"
+                style="background: #f0eeff; color: var(--primary)"
+                >{{ c.id }}</span
+              >
+            </td>
+            <td><strong style="font-size: 0.88rem">{{ c.title }}</strong></td>
+            <td>
+              <div style="display: flex; align-items: center; gap: 8px">
+                <div
+                  style="
+                    width: 28px;
+                    height: 28px;
+                    background: linear-gradient(
+                      135deg,
+                      var(--primary),
+                      #a855f7
+                    );
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: white;
+                    font-size: 0.7rem;
+                    font-weight: 700;
+                  "
+                >
+                  {{ c.student_name[0].upper() }}
+                </div>
+                {{ c.student_name }}
+              </div>
+            </td>
+            <td>
+              <i
+                class="fas fa-tag me-1"
+                style="color: var(--primary); font-size: 0.75rem"
+              ></i
+              >{{ c.category_name }}
+            </td>
+            <td>
+              {% if c.priority == 'high' %}
+              <span class="badge bg-danger">🔴 High</span>
+              {% elif c.priority == 'medium' %}
+              <span class="badge bg-warning">🟡 Medium</span>
+              {% else %}
+              <span class="badge bg-secondary">🔵 Low</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if c.status == 'pending' %}
+              <span class="badge bg-secondary">⏳ Pending</span>
+              {% elif c.status == 'in_review' %}
+              <span class="badge bg-info">🔍 In Review</span>
+              {% elif c.status == 'resolved' %}
+              <span class="badge bg-success">✅ Resolved</span>
+              {% else %}
+              <span class="badge bg-danger">❌ Rejected</span>
+              {% endif %}
+            </td>
+            <td style="color: var(--text-muted); font-size: 0.82rem">
+              {{ c.created_at.strftime('%d %b %Y') }}
+            </td>
+            <td>
+              <a
+                href="{{ url_for('admin.complaint_detail', complaint_id=c.id) }}"
+                class="btn btn-sm btn-primary"
+              >
+                View →
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="card animate-up">
+      <div class="empty-state">
+        <div class="empty-icon">📭</div>
+        <h5>No Complaints Yet</h5>
+        <p class="text-muted">
+          Student complaints will appear here once submitted
+        </p>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

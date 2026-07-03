@@ -1,0 +1,81 @@
+{% extends 'base.html' %} {% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2>🔍 Complaint Details</h2>
+  <a href="{{ url_for('student.dashboard') }}" class="btn btn-secondary">
+    ← Back to Dashboard
+  </a>
+</div>
+
+{% if complaint %}
+<div class="card mb-4">
+  <div class="card-header bg-primary text-white">
+    <h5 class="mb-0">{{ complaint.title }}</h5>
+  </div>
+  <div class="card-body">
+    <div class="row">
+      <div class="col-md-6">
+        <p><strong>Category:</strong> {{ complaint.category_name }}</p>
+        <p>
+          <strong>Priority:</strong>
+          {% if complaint.priority == 'high' %}
+          <span class="badge bg-danger">High</span>
+          {% elif complaint.priority == 'medium' %}
+          <span class="badge bg-warning text-dark">Medium</span>
+          {% else %}
+          <span class="badge bg-secondary">Low</span>
+          {% endif %}
+        </p>
+      </div>
+      <div class="col-md-6">
+        <p>
+          <strong>Status:</strong>
+          {% if complaint.status == 'pending' %}
+          <span class="badge bg-secondary">Pending</span>
+          {% elif complaint.status == 'in_review' %}
+          <span class="badge bg-info">In Review</span>
+          {% elif complaint.status == 'resolved' %}
+          <span class="badge bg-success">Resolved</span>
+          {% else %}
+          <span class="badge bg-danger">Rejected</span>
+          {% endif %}
+        </p>
+        <p>
+          <strong>Date:</strong> {{ complaint.created_at.strftime('%d %b %Y') }}
+        </p>
+      </div>
+    </div>
+    <hr />
+    <p><strong>Description:</strong></p>
+    <p>{{ complaint.description }}</p>
+
+    {% if complaint.admin_response %}
+    <hr />
+    <div class="alert alert-success">
+      <strong>📩 Admin Response:</strong><br />
+      {{ complaint.admin_response }}
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+{% if evidence %}
+<div class="card">
+  <div class="card-header">📎 Evidence Files</div>
+  <div class="card-body">
+    {% for f in evidence %}
+    <p>
+      <a
+        href="{{ url_for('student.uploaded_file', filename=f.file_name) }}"
+        target="_blank"
+        class="btn btn-sm btn-outline-primary"
+      >
+        📄 {{ f.file_name }}
+        <span class="badge bg-secondary">{{ f.file_type }}</span>
+      </a>
+    </p>
+    {% endfor %}
+  </div>
+</div>
+{% endif %} {% else %}
+<div class="alert alert-danger">Complaint not found.</div>
+{% endif %} {% endblock %}

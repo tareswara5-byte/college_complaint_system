@@ -1,0 +1,168 @@
+{% extends 'base.html' %} {% block content %}
+
+<div class="dashboard-wrapper">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-label">My Account</div>
+    <a href="{{ url_for('student.dashboard') }}" class="sidebar-link active">
+      <i class="fas fa-home"></i> Dashboard
+    </a>
+    <a href="{{ url_for('student.submit_complaint') }}" class="sidebar-link">
+      <i class="fas fa-plus-circle"></i> New Complaint
+    </a>
+    <div class="sidebar-label">Account</div>
+    <a href="{{ url_for('auth.logout') }}" class="sidebar-link">
+      <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+    <!-- WELCOME CARD -->
+    <div class="welcome-banner animate-up">
+      <div class="wb-left">
+        <div class="wb-avatar">{{ current_user.name[0].upper() }}</div>
+        <div>
+          <h2 class="wb-title">Welcome back, {{ current_user.name }}!</h2>
+          <p class="wb-sub">
+            {% if pending > 0 %} You have {{ pending }} complaint{{ 's' if
+            pending > 1 else '' }} waiting for response. {% else %} All your
+            complaints are up to date. {% endif %}
+          </p>
+        </div>
+      </div>
+      <a href="{{ url_for('student.submit_complaint') }}" class="btn btn-light">
+        <i class="fas fa-plus me-2"></i>New Complaint
+      </a>
+    </div>
+
+    <!-- STAT CARDS -->
+    <div class="row g-3 mb-4 animate-up animate-delay-1">
+      <div class="col-6 col-md-3">
+        <div class="card stat-card stat-total text-center">
+          <i class="fas fa-clipboard-list stat-icon"></i>
+          <h2>{{ total }}</h2>
+          <p>Total</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card stat-card stat-pending text-center">
+          <i class="fas fa-clock stat-icon"></i>
+          <h2>{{ pending }}</h2>
+          <p>Pending</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card stat-card stat-review text-center">
+          <i class="fas fa-search stat-icon"></i>
+          <h2>{{ in_review }}</h2>
+          <p>In Review</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card stat-card stat-resolved text-center">
+          <i class="fas fa-check-circle stat-icon"></i>
+          <h2>{{ resolved }}</h2>
+          <p>Resolved</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPLAINTS TABLE -->
+    {% if complaints %}
+    <div class="animate-up animate-delay-2">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="section-label-heading">
+          <i class="fas fa-list me-2"></i>My Complaints
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <table class="table table-hover">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for c in complaints %}
+            <tr>
+              <td>
+                <span
+                  class="badge"
+                  style="background: #f0eeff; color: var(--primary)"
+                >
+                  {{ c.id }}
+                </span>
+              </td>
+              <td><strong style="font-size: 0.88rem">{{ c.title }}</strong></td>
+              <td>
+                <i
+                  class="fas fa-tag me-1"
+                  style="color: var(--primary); font-size: 0.75rem"
+                ></i>
+                {{ c.category_name }}
+              </td>
+              <td>
+                {% if c.priority == 'high' %}
+                <span class="badge bg-danger">High</span>
+                {% elif c.priority == 'medium' %}
+                <span class="badge bg-warning">Medium</span>
+                {% else %}
+                <span class="badge bg-secondary">Low</span>
+                {% endif %}
+              </td>
+              <td>
+                {% if c.status == 'pending' %}
+                <span class="badge bg-secondary">
+                  <i class="fas fa-clock me-1"></i>Pending
+                </span>
+                {% elif c.status == 'in_review' %}
+                <span class="badge bg-info">
+                  <i class="fas fa-search me-1"></i>In Review
+                </span>
+                {% elif c.status == 'resolved' %}
+                <span class="badge bg-success">
+                  <i class="fas fa-check me-1"></i>Resolved
+                </span>
+                {% else %}
+                <span class="badge bg-danger">
+                  <i class="fas fa-times me-1"></i>Rejected
+                </span>
+                {% endif %}
+              </td>
+              <td style="color: var(--text-muted); font-size: 0.82rem">
+                <i class="fas fa-calendar me-1"></i>
+                {{ c.created_at.strftime('%d %b %Y') }}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    {% else %}
+    <div class="card animate-up">
+      <div class="empty-state">
+        <div class="empty-icon">📝</div>
+        <h5>No Complaints Yet!</h5>
+        <p class="text-muted mb-4">
+          You have not submitted any complaints yet.
+        </p>
+        <a
+          href="{{ url_for('student.submit_complaint') }}"
+          class="btn btn-primary px-4"
+        >
+          <i class="fas fa-plus me-2"></i>Submit First Complaint
+        </a>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

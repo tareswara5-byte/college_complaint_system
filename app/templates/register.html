@@ -1,0 +1,97 @@
+{% extends 'base.html' %} {% block content %}
+<div class="auth-page">
+  <div class="container">
+    <div class="auth-container mx-auto animate-up">
+      <!-- LEFT SIDE -->
+      <div class="auth-left">
+        <div class="auth-left-icon">🎓</div>
+        <h2>Join Our Platform</h2>
+        <p>
+          Create your account and start submitting complaints with full
+          transparency and tracking.
+        </p>
+        <div class="auth-feature">
+          <div class="af-icon">🚀</div>
+          <span>Quick and easy registration</span>
+        </div>
+        <div class="auth-feature">
+          <div class="af-icon">🔒</div>
+          <span>Your data is fully secured</span>
+        </div>
+        <div class="auth-feature">
+          <div class="af-icon">📊</div>
+          <span>Real-time complaint tracking</span>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE -->
+      <div class="auth-right">
+        <h3>Create Account</h3>
+        <p class="auth-subtitle">Fill in your details to get started</p>
+        <form method="POST">
+          <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input
+              type="text"
+              name="name"
+              class="form-control"
+              placeholder="Your full name"
+              required
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email Address</label>
+            <input
+              type="email"
+              name="email"
+              class="form-control"
+              placeholder="you@college.com"
+              required
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">College ID</label>
+            <input
+              type="text"
+              name="college_id"
+              class="form-control"
+              placeholder="e.g. CS2024001"
+              required
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input
+              type="password"
+              name="password"
+              class="form-control"
+              placeholder="Create a strong password"
+              required
+            />
+          </div>
+          <div class="mb-4">
+            <label class="form-label">I am a</label>
+            <select name="role" class="form-select">
+              <option value="student">🎓 Student</option>
+              <option value="admin">👨‍💼 Admin / Staff</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary w-100 py-2 mb-3">
+            <i class="fas fa-user-plus me-2"></i>Create Account
+          </button>
+        </form>
+        <div class="text-center">
+          <small class="text-muted"
+            >Already registered?
+            <a
+              href="{{ url_for('auth.login') }}"
+              style="color: var(--primary); font-weight: 600"
+              >Sign in here</a
+            >
+          </small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

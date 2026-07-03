@@ -1,0 +1,75 @@
+{% extends 'base.html' %} {% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2>Complaint #{{ complaint.id }}</h2>
+  <a href="{{ url_for('admin.complaints') }}" class="btn btn-secondary">Back</a>
+</div>
+
+<div class="card mb-4">
+  <div class="card-header bg-primary text-white">
+    <h5 class="mb-0">{{ complaint.title }}</h5>
+  </div>
+  <div class="card-body">
+    <p><strong>Student:</strong> {{ complaint.student_name }}</p>
+    <p><strong>Category:</strong> {{ complaint.category_name }}</p>
+    <p><strong>Priority:</strong> {{ complaint.priority }}</p>
+    <p><strong>Status:</strong> {{ complaint.status }}</p>
+    <p>
+      <strong>Submitted:</strong> {{ complaint.created_at.strftime('%d %b %Y')
+      }}
+    </p>
+    <hr />
+    <p><strong>Description:</strong></p>
+    <p>{{ complaint.description }}</p>
+  </div>
+</div>
+
+{% if evidence %}
+<div class="card mb-4">
+  <div class="card-header">Evidence Files</div>
+  <div class="card-body">
+    {% for f in evidence %}
+    <p>
+      <a
+        href="{{ url_for('student.uploaded_file', filename=f.file_name) }}"
+        target="_blank"
+        class="btn btn-sm btn-outline-primary"
+      >
+        📄 {{ f.file_name }}
+        <span class="badge bg-secondary">{{ f.file_type }}</span>
+      </a>
+    </p>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<div class="card">
+  <div class="card-header bg-primary text-white">Update Complaint</div>
+  <div class="card-body">
+    <form method="POST">
+      <div class="mb-3">
+        <label class="form-label">Update Status</label>
+        <select name="status" class="form-select">
+          <option value="pending">Pending</option>
+          <option value="in_review">In Review</option>
+          <option value="resolved">Resolved</option>
+          <option value="rejected">Rejected</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Response to Student</label>
+        <textarea
+          name="admin_response"
+          class="form-control"
+          rows="4"
+          placeholder="Write your response here..."
+        ></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Save Changes</button>
+      <a href="{{ url_for('admin.complaints') }}" class="btn btn-secondary"
+        >Cancel</a
+      >
+    </form>
+  </div>
+</div>
+{% endblock %}
